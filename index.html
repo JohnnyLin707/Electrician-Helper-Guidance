@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手入门操作攻略 | Beginner's Getting Started Guide</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --en-bg: #f8fafc;
+    --zh-bg: #fffdf7;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+
+  header {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 34px 28px 30px;
+  }
+  header .wrap { max-width: 1180px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .3px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+
+  .layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* 任务栏 */
+  .taskbar {
+    position: sticky;
+    top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .05);
+  }
+  .taskbar h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin: 6px 8px 12px;
+  }
+  .taskbar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 4px;
+    transition: background .18s, color .18s;
+  }
+  .taskbar a:hover { background: var(--accent-soft); }
+  .taskbar a.active { background: var(--accent); color: #fff; }
+  .taskbar .num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .taskbar a.active .num { background: rgba(255,255,255,.25); color: #fff; }
+
+  /* 内容卡片 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .05);
+    margin-bottom: 22px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfcfe;
+  }
+  .card-head .step {
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .card-head h2 { margin: 0; font-size: 17px; }
+  .card-head .tag {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    background: #eef2f7;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .col { padding: 20px 22px; }
+  .col.en { background: var(--en-bg); border-right: 1px solid var(--line); }
+  .col.zh { background: var(--zh-bg); }
+  .col .label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .col p { margin: 0 0 12px; font-size: 14.5px; }
+  .col p:last-child { margin-bottom: 0; }
+  .col strong { color: var(--ink); }
+
+  /* 报名与考试指引：同样左英右中 */
+  .howto {
+    border-top: 1px dashed var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .howto .col { padding-top: 16px; padding-bottom: 18px; }
+  .howto .label { color: var(--accent); }
+  .howto .row { margin-bottom: 12px; }
+  .howto .row:last-child { margin-bottom: 0; }
+  .howto .row b {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .howto a { color: var(--accent); }
+
+  /* 相关网页：报名 / 复习题 / 经验帖，左英右中 */
+  .resources {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .resources .col { padding-top: 16px; padding-bottom: 18px; }
+  .resources .label { color: var(--accent); }
+  .resources .group { margin-bottom: 13px; }
+  .resources .group:last-child { margin-bottom: 0; }
+  .resources h4 {
+    margin: 0 0 5px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .resources p { font-size: 13.5px; margin: 0; line-height: 1.9; }
+  .resources a {
+    display: inline-block;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+    margin-right: 12px;
+  }
+  .resources a:hover { border-bottom-style: solid; }
+
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; padding-top: 18px; }
+    .taskbar { position: static; }
+    .cols, .howto, .resources { grid-template-columns: 1fr; }
+    .col.en { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>新手入门操作攻略</h1>
+    <p>Beginner's Getting Started Guide &nbsp;·&nbsp; 按顺序完成任务，左侧英文 / 右侧中文对照</p>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav class="taskbar" aria-label="任务栏">
+    <h2>任务栏 · Tasks</h2>
+    <a href="#step1" class="active"><span class="num">1</span>WHMIS 2015</a>
+    <a href="#step2"><span class="num">2</span>急救证 First Aid</a>
+    <a href="#step3"><span class="num">3</span>高空作业平台 MEWP</a>
+    <a href="#step4"><span class="num">4</span>BC 入场小证</a>
+  </nav>
+
+  <main>
+    <!-- 步骤 1 -->
+    <section class="card" id="step1">
+      <div class="card-head">
+        <span class="step">STEP 1</span>
+        <h2>化学品安全标准</h2>
+        <span class="tag">必考 · 全国通用</span>
+      </div>
+      <div class="cols">
+        <div class="col en">
+          <div class="label">English</div>
+          <p><strong>WHMIS 2015 (valid across Canada).</strong> This is the federal-level chemical safety standard. Once obtained in British Columbia, it remains fully valid when you move to Ontario, and you can complete the online course for just a few dozen dollars.</p>
+        </div>
+        <div class="col zh">
+          <div class="label">中文翻译</div>
+          <p><strong>WHMIS 2015（全加拿大通用）。</strong>这是联邦层面的化学品安全标准，在 BC 省考取后带去安省完全有效，且在线几十加元即可搞定。</p>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="col en">
+          <div class="label">报名与考试 · Enrollment &amp; Exam</div>
+          <div class="row"><b>How to enroll</b>Register online with any accredited WHMIS 2015 provider (for example, WHMIS Online or ICWHMIS); the course costs only a few dozen dollars. Many employers will also arrange and pay for it for you.</div>
+          <div class="row"><b>Where to take the exam</b>The short quiz is done online right after the course. Pass it and you can download your certificate immediately — no classroom or in-person exam needed.</div>
+        </div>
+        <div class="col zh">
+          <div class="label">报名与考试</div>
+          <div class="row"><b>如何报名</b>在任意认可的在线平台报名（例如 WHMIS Online、ICWHMIS），费用仅几十加元；很多雇主也会统一安排并报销。</div>
+          <div class="row"><b>去哪考试</b>课程结束后直接在线完成小测验，通过即可立刻下载电子证书，无需到教室或线下考场。</div>
+        </div>
+      </div>
+      <div class="resources">
+        <div class="col en">
+          <div class="label">相关网页 · Useful Links</div>
+          <div class="group">
+            <h4>① Enrollment websites</h4>
+            <p><a href="https://www.whmisonline.ca/" target="_blank" rel="noopener">WHMIS Online</a><a href="https://icwhmis.com/" target="_blank" rel="noopener">ICWHMIS</a></p>
+          </div>
+          <div class="group">
+            <h4>② Practice test websites</h4>
+            <p><a href="https://www.google.com/search?q=WHMIS+2015+practice+test+Canada" target="_blank" rel="noopener">Search: WHMIS 2015 practice test</a></p>
+          </div>
+          <div class="group">
+            <h4>③ Community experience threads</h4>
+            <p><a href="https://www.reddit.com/search/?q=WHMIS%202015%20BC%20Ontario" target="_blank" rel="noopener">Reddit: WHMIS 2015 BC → Ontario</a></p>
+          </div>
+        </div>
+        <div class="col zh">
+          <div class="label">相关网页</div>
+          <div class="group">
+            <h4>① 考试报名网页</h4>
+            <p><a href="https://www.whmisonline.ca/" target="_blank" rel="noopener">WHMIS Online 在线课程</a><a href="https://icwhmis.com/" target="_blank" rel="noopener">ICWHMIS 在线课程</a></p>
+          </div>
+          <div class="group">
+            <h4>② 复习题网页</h4>
+            <p><a href="https://www.google.com/search?q=WHMIS+2015+practice+test+Canada" target="_blank" rel="noopener">搜索：WHMIS 2015 模拟试题</a></p>
+          </div>
+          <div class="group">
+            <h4>③ 网友经验攻略帖子</h4>
+            <p><a href="https://www.reddit.com/search/?q=WHMIS%202015%20BC%20Ontario" target="_blank" rel="noopener">Reddit：BC 考 WHMIS 带去安省经验</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 2 -->
+    <section class="card" id="step2">
+      <div class="card-head">
+        <span class="step">STEP 2</span>
+        <h2>急救证</h2>
+        <span class="tag">必考 · 需实操</span>
+      </div>
+      <div class="cols">
+        <div class="col en">
+          <div class="label">English</div>
+          <p><strong>First Aid &amp; CPR certificate meeting CSA standards.</strong> Ontario's WSIB explicitly recognizes out-of-province first aid certificates that meet the CSA Z1210 national standard (they must include in-person, hands-on training — online-only courses are not accepted).</p>
+          <p>When registering in BC, choose the Canadian Red Cross or St. John Ambulance and take Basic / Intermediate First Aid (formerly Emergency / Standard First Aid). After moving to Ontario, there is no need to re-certify.</p>
+        </div>
+        <div class="col zh">
+          <div class="label">中文翻译</div>
+          <p><strong>符合 CSA 标准的急救证（First Aid &amp; CPR）。</strong>安省劳工安全局（WSIB）明确认可符合 CSA Z1210 国家标准的外省急救证书（必须包含线下实操，纯网课无效）。</p>
+          <p>你在 BC 省报名时，直接选择红十字会（Canadian Red Cross）或圣约翰救护机构（St. John Ambulance）的 Basic / Intermediate First Aid（原 Emergency / Standard First Aid），搬去安省后无需重考。</p>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="col en">
+          <div class="label">报名与考试 · Enrollment &amp; Exam</div>
+          <div class="row"><b>How to enroll</b>Go to the Canadian Red Cross (redcross.ca) or St. John Ambulance (sja.ca) website, search for first aid courses, select a BC location and enroll in Basic / Intermediate First Aid. Confirm the course includes in-person, hands-on training (not online-only).</div>
+          <div class="row"><b>Where to take the exam</b>At the provider's designated training centre/classroom, with a written test plus a practical CPR and first aid skills assessment. Passing earns the CSA Z1210 certificate.</div>
+        </div>
+        <div class="col zh">
+          <div class="label">报名与考试</div>
+          <div class="row"><b>如何报名</b>登录红十字会（redcross.ca）或圣约翰救护机构（sja.ca）官网搜索急救课程，选择 BC 省地点，报名 Basic / Intermediate First Aid，并确认课程包含线下实操（不是纯网课）。</div>
+          <div class="row"><b>去哪考试</b>在机构指定的培训中心/教室进行，包含笔试与 CPR、急救技能实操考核；通过后获得符合 CSA Z1210 的证书。</div>
+        </div>
+      </div>
+      <div class="resources">
+        <div class="col en">
+          <div class="label">相关网页 · Useful Links</div>
+          <div class="group">
+            <h4>① Enrollment websites</h4>
+            <p><a href="https://www.redcross.ca/" target="_blank" rel="noopener">Canadian Red Cross</a><a href="https://www.sja.ca/" target="_blank" rel="noopener">St. John Ambulance</a></p>
+          </div>
+          <div class="group">
+            <h4>② Practice test websites</h4>
+            <p><a href="https://www.google.com/search?q=CSA+Z1210+first+aid+practice+test" target="_blank" rel="noopener">Search: CSA Z1210 first aid practice test</a></p>
+          </div>
+          <div class="group">
+            <h4>③ Community experience threads</h4>
+            <p><a href="https://www.reddit.com/search/?q=BC%20first%20aid%20Ontario%20WSIB" target="_blank" rel="noopener">Reddit: BC first aid → Ontario WSIB</a></p>
+          </div>
+        </div>
+        <div class="col zh">
+          <div class="label">相关网页</div>
+          <div class="group">
+            <h4>① 考试报名网页</h4>
+            <p><a href="https://www.redcross.ca/" target="_blank" rel="noopener">加拿大红十字会官网</a><a href="https://www.sja.ca/" target="_blank" rel="noopener">圣约翰救护机构官网</a></p>
+          </div>
+          <div class="group">
+            <h4>② 复习题网页</h4>
+            <p><a href="https://www.google.com/search?q=CSA+Z1210+first+aid+practice+test" target="_blank" rel="noopener">搜索：CSA Z1210 急救模拟试题</a></p>
+          </div>
+          <div class="group">
+            <h4>③ 网友经验攻略帖子</h4>
+            <p><a href="https://www.reddit.com/search/?q=BC%20first%20aid%20Ontario%20WSIB" target="_blank" rel="noopener">Reddit：BC 急救证转安省 WSIB 经验</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 3 -->
+    <section class="card" id="step3">
+      <div class="card-head">
+        <span class="step">STEP 3</span>
+        <h2>高空作业平台操作证</h2>
+        <span class="tag">推荐 · 雇主认可</span>
+      </div>
+      <div class="cols">
+        <div class="col en">
+          <div class="label">English</div>
+          <p><strong>MEWP / Scissor Lift operation certificate.</strong> The operation of this equipment follows national (CSA) standards. A scissor lift or boom lift certificate earned in BC is equally recognized by employers in Ontario, and it can help you find Helper jobs on commercial job sites faster in both provinces.</p>
+        </div>
+        <div class="col zh">
+          <div class="label">中文翻译</div>
+          <p><strong>高空作业平台操作证（MEWP / Scissor Lift）。</strong>这类设备操作遵循国家（CSA）标准，你在 BC 省考取的剪刀车或曲臂车操作证，去安省一样受雇主认可，且能帮你在两省都更快找到商业工地的 Helper 工作。</p>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="col en">
+          <div class="label">报名与考试 · Enrollment &amp; Exam</div>
+          <div class="row"><b>How to enroll</b>Usually arranged by your employer, or book a MEWP operator course (such as the CCO — Certified Competent Operator program or IPAF) through an equipment rental company or a training provider in BC.</div>
+          <div class="row"><b>Where to take the exam</b>At a training centre or directly on a job site; it normally combines a short theory test with a hands-on practical assessment on a scissor lift or boom lift.</div>
+        </div>
+        <div class="col zh">
+          <div class="label">报名与考试</div>
+          <div class="row"><b>如何报名</b>通常由雇主统一安排；也可自行在 BC 省的设备租赁公司或培训机构报名 MEWP 操作课程（如 CCO 认证操作员项目或 IPAF）。</div>
+          <div class="row"><b>去哪考试</b>在培训中心或工地现场完成，一般包括简短理论测试，以及剪刀车/曲臂车的实际操作考核。</div>
+        </div>
+      </div>
+      <div class="resources">
+        <div class="col en">
+          <div class="label">相关网页 · Useful Links</div>
+          <div class="group">
+            <h4>① Enrollment websites</h4>
+            <p><a href="https://www.ipaf.org/" target="_blank" rel="noopener">IPAF (MEWP operator card)</a><a href="https://www.unitedrentals.ca/" target="_blank" rel="noopener">United Rentals Canada</a></p>
+          </div>
+          <div class="group">
+            <h4>② Practice test websites</h4>
+            <p><a href="https://www.google.com/search?q=MEWP+scissor+lift+operator+practice+test" target="_blank" rel="noopener">Search: MEWP / scissor lift practice test</a></p>
+          </div>
+          <div class="group">
+            <h4>③ Community experience threads</h4>
+            <p><a href="https://www.reddit.com/search/?q=scissor%20lift%20certification%20BC" target="_blank" rel="noopener">Reddit: scissor lift certification in BC</a></p>
+          </div>
+        </div>
+        <div class="col zh">
+          <div class="label">相关网页</div>
+          <div class="group">
+            <h4>① 考试报名网页</h4>
+            <p><a href="https://www.ipaf.org/" target="_blank" rel="noopener">IPAF 高空平台操作证</a><a href="https://www.unitedrentals.ca/" target="_blank" rel="noopener">United Rentals 加拿大租赁/培训</a></p>
+          </div>
+          <div class="group">
+            <h4>② 复习题网页</h4>
+            <p><a href="https://www.google.com/search?q=MEWP+scissor+lift+operator+practice+test" target="_blank" rel="noopener">搜索：MEWP / 剪刀车操作模拟试题</a></p>
+          </div>
+          <div class="group">
+            <h4>③ 网友经验攻略帖子</h4>
+            <p><a href="https://www.reddit.com/search/?q=scissor%20lift%20certification%20BC" target="_blank" rel="noopener">Reddit：BC 省剪刀车考证经验</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 4 -->
+    <section class="card" id="step4">
+      <div class="card-head">
+        <span class="step">STEP 4</span>
+        <h2>BC 省入场小证</h2>
+        <span class="tag">按需选考</span>
+      </div>
+      <div class="cols">
+        <div class="col en">
+          <div class="label">English</div>
+          <p><strong>BC site access mini-certificates (take only if needed).</strong> If a BC employer requires SiteReadyBC or basic Fall Protection, just choose the cheapest online basic version — as long as it satisfies your site access requirements for these few months.</p>
+        </div>
+        <div class="col zh">
+          <div class="label">中文翻译</div>
+          <p><strong>BC 省入场小证（按需选考）。</strong>如果 BC 省雇主要求做 SiteReadyBC 或基础的 Fall Protection（防坠落），选最便宜的在线基础版即可，只要能满足你这几个月的工地准入就行。</p>
+        </div>
+      </div>
+      <div class="howto">
+        <div class="col en">
+          <div class="label">报名与考试 · Enrollment &amp; Exam</div>
+          <div class="row"><b>How to enroll</b>Register for SiteReadyBC free on the WorkSafeBC website (worksafebc.com). For basic Fall Protection, choose the cheapest basic online version through WorkSafeBC or an accredited provider.</div>
+          <div class="row"><b>Where to take the exam</b>Everything is online. After the short online quiz you'll immediately receive your digital certificate/record — there is no in-person exam.</div>
+        </div>
+        <div class="col zh">
+          <div class="label">报名与考试</div>
+          <div class="row"><b>如何报名</b>SiteReadyBC 在 WorkSafeBC 官网（worksafebc.com）免费注册；基础 Fall Protection（防坠落）可在 WorkSafeBC 或认可平台选最便宜的在线基础版。</div>
+          <div class="row"><b>去哪考试</b>全程在线完成，通过在线小测验后立即获得电子证书/记录，无需到场考试。</div>
+        </div>
+      </div>
+      <div class="resources">
+        <div class="col en">
+          <div class="label">相关网页 · Useful Links</div>
+          <div class="group">
+            <h4>① Enrollment websites</h4>
+            <p><a href="https://www.worksafebc.com/" target="_blank" rel="noopener">WorkSafeBC (SiteReadyBC)</a><a href="https://www.worksafebc.com/en/health-safety/training/fall-protection" target="_blank" rel="noopener">Fall Protection training</a></p>
+          </div>
+          <div class="group">
+            <h4>② Practice test websites</h4>
+            <p><a href="https://www.google.com/search?q=SiteReadyBC+practice+test" target="_blank" rel="noopener">Search: SiteReadyBC practice test</a></p>
+          </div>
+          <div class="group">
+            <h4>③ Community experience threads</h4>
+            <p><a href="https://www.reddit.com/search/?q=SiteReadyBC%20Fall%20Protection%20BC" target="_blank" rel="noopener">Reddit: SiteReadyBC &amp; Fall Protection BC</a></p>
+          </div>
+        </div>
+        <div class="col zh">
+          <div class="label">相关网页</div>
+          <div class="group">
+            <h4>① 考试报名网页</h4>
+            <p><a href="https://www.worksafebc.com/" target="_blank" rel="noopener">WorkSafeBC 官网（SiteReadyBC）</a><a href="https://www.worksafebc.com/en/health-safety/training/fall-protection" target="_blank" rel="noopener">防坠落培训页面</a></p>
+          </div>
+          <div class="group">
+            <h4>② 复习题网页</h4>
+            <p><a href="https://www.google.com/search?q=SiteReadyBC+practice+test" target="_blank" rel="noopener">搜索：SiteReadyBC 模拟试题</a></p>
+          </div>
+          <div class="group">
+            <h4>③ 网友经验攻略帖子</h4>
+            <p><a href="https://www.reddit.com/search/?q=SiteReadyBC%20Fall%20Protection%20BC" target="_blank" rel="noopener">Reddit：BC 入场小证考证经验</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>按任务栏顺序逐步完成；内容、报名/考试指引与相关网页均采用左栏英文、右栏中文对照。链接在新标签页打开，具体入口请以各机构官网当前信息为准。</footer>
+
+<script>
+  const links = Array.from(document.querySelectorAll('.taskbar a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+
+  const activate = (id) => {
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  };
+
+  links.forEach(a => a.addEventListener('click', () => {
+    activate(a.getAttribute('href').slice(1));
+  }));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) activate(e.target.id);
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
